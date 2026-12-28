@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Box Runner</title>
+<meta name="claude:search" content="Box Runner is a 2D endless runner game made in Unity. An orange box with eyes runs to the right over green ground under a blue sky, and the player jumps over dark blocks and collects gold coins for a high score. Play with Space, a click or a tap. Similar to the offline dinosaur game or Geometry Dash.">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;touch-action:none;background:linear-gradient(#87cceb 50%,#4da659 50%);color:#33264d;font:700 17px/1.4 Arial,Helvetica,sans-serif}
+/* On tall screens the game keeps a 4:3 shape, so there is time to see what's coming. */
+#game{position:fixed;left:0;top:50%;transform:translateY(-50%);width:100%;height:min(100%,75vw);display:block;outline:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:16px;background:linear-gradient(#87cceb 80%,#4da659 80%)}
+#loading[hidden]{display:none}
+h1{margin:0 0 20px;font-size:clamp(36px,9vw,64px);line-height:1.05}
+progress{appearance:none;-webkit-appearance:none;width:min(300px,75vw);height:18px;border:0;background:#fff}
+progress::-webkit-progress-bar{background:#fff}
+progress::-webkit-progress-value{background:#f27340}
+progress::-moz-progress-bar{background:#f27340}
+#status{margin:12px 0 0;max-width:36em}
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="-1" aria-label="Box Runner game. Press Space, click or tap to jump."></canvas>
+<div id="loading">
+  <h1>Box Runner</h1>
+  <progress id="bar" max="1" value="0" aria-label="Loading"></progress>
+  <p id="status" role="status">Loading…</p>
+</div>
+<script src="Build/web.loader.js"></script>
+<script>
+{
+  const canvas = document.getElementById('game');
+  const loading = document.getElementById('loading');
+  const bar = document.getElementById('bar');
+  const status = document.getElementById('status');
+
+  // On tall screens, touches above or below the game count as the Space key.
+  const jumpFromAnywhere = () => {
+    const press = type => canvas.dispatchEvent(new KeyboardEvent(type, { key: ' ', code: 'Space', keyCode: 32, which: 32, bubbles: true, cancelable: true }));
+    let held = false;
+    addEventListener('pointerdown', event => { if (event.target !== canvas) { held = true; press('keydown'); } });
+    for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { if (held) { held = false; press('keyup'); } });
+  };
+
+  const fail = error => {
+    console.error(error);
+    bar.hidden = true;
+    status.textContent = 'The game could not start in this browser. Try reloading, or use a recent version of Chrome, Safari, Edge or Firefox.';
+  };
+
+  if (typeof createUnityInstance !== 'function') {
+    fail('Unity loader did not load');
+  } else {
+    createUnityInstance(canvas, {
+      dataUrl: 'Build/web.data',
+      frameworkUrl: 'Build/web.framework.js',
+      codeUrl: 'Build/web.wasm',
+      streamingAssetsUrl: 'StreamingAssets',
+      companyName: 'DefaultCompany',
+      productName: 'Box Runner',
+      productVersion: '1.0',
+      showBanner: (message, type) => console[type === 'error' ? 'error' : 'warn'](message)
+    }, progress => { bar.value = progress; })
+      .then(() => { loading.hidden = true; canvas.focus(); jumpFromAnywhere(); })
+      .catch(fail);
+  }
+}
+</script>
+</body>
+</html>
