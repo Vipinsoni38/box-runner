@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <title>Box Runner</title>
-<meta name="claude:search" content="Box Runner is a 2D endless runner game made in Unity. An orange box with eyes runs to the right over green ground under a blue sky, and the player jumps over dark blocks and collects gold coins for a high score. Play with Space, a click or a tap. Similar to the offline dinosaur game or Geometry Dash.">
+<meta name="claude:search" content="Box Runner is a 2D endless runner game made in Unity. A girl in a lilac bunny hoodie runs through a pink candy land, jumping over grumpy schoolbooks and falling pencils, staying under paper planes and collecting sweets. Each level is faster than the last. Play with Space, a click or a tap. Similar to the offline dinosaur game or Geometry Dash.">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;touch-action:none;background:linear-gradient(#87cceb 50%,#4da659 50%);color:#33264d;font:700 17px/1.4 Arial,Helvetica,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;touch-action:none;background:linear-gradient(#ffb4d0 50%,#97d6a3 50%);color:#47204f;font:700 17px/1.4 Arial,Helvetica,sans-serif}
 /* On tall screens the game keeps a 4:3 shape, so there is time to see what's coming. */
 #game{position:fixed;left:0;top:50%;transform:translateY(-50%);width:100%;height:min(100%,75vw);display:block;outline:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-#loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:16px;background:linear-gradient(#87cceb 80%,#4da659 80%)}
+#loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:16px;background:linear-gradient(#ffb4d0,#fff6ee 80%,#97d6a3 80%)}
 #loading[hidden]{display:none}
 h1{margin:0 0 20px;font-size:clamp(36px,9vw,64px);line-height:1.05}
 progress{appearance:none;-webkit-appearance:none;width:min(300px,75vw);height:18px;border:0;background:#fff}
 progress::-webkit-progress-bar{background:#fff}
-progress::-webkit-progress-value{background:#f27340}
-progress::-moz-progress-bar{background:#f27340}
+progress::-webkit-progress-value{background:#a883ec}
+progress::-moz-progress-bar{background:#a883ec}
 #status{margin:12px 0 0;max-width:36em}
 </style>
 </head>
@@ -28,7 +28,7 @@ progress::-moz-progress-bar{background:#f27340}
   <p id="status" role="status">Loading…</p>
 </div>
 <!-- Change every ?v= below with each new build, so browsers fetch the new files. -->
-<script src="Build/web.loader.js?v=88c5403840"></script>
+<script src="Build/web.loader.js?v=c1615dacae"></script>
 <script>
 {
   const canvas = document.getElementById('game');
@@ -54,9 +54,9 @@ progress::-moz-progress-bar{background:#f27340}
     fail('Unity loader did not load');
   } else {
     createUnityInstance(canvas, {
-      dataUrl: 'Build/web.data?v=88c5403840',
-      frameworkUrl: 'Build/web.framework.js?v=88c5403840',
-      codeUrl: 'Build/web.wasm?v=88c5403840',
+      dataUrl: 'Build/web.data?v=c1615dacae',
+      frameworkUrl: 'Build/web.framework.js?v=c1615dacae',
+      codeUrl: 'Build/web.wasm?v=c1615dacae',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: 'DefaultCompany',
       productName: 'Box Runner',
